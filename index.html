@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="2022 年加密空投项目的币价与 X 社区规模对比">
+<meta name="color-scheme" content="dark">
+<title>Airdrop Radar · 2022 空投看板</title>
+<style>
+:root{--bg:#0c0e12;--panel:#12151b;--ink:#eff1f4;--muted:#9ca5b4;--dim:#818a9b;--line:#282e39;--mint:#aef5cd;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--sans:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}button,summary{cursor:pointer}button{font:inherit;color:inherit}a{color:inherit}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:4px}::selection{background:var(--mint);color:#101914}
+.shell{width:min(1320px,calc(100% - 88px));margin:auto}.top{border-bottom:1px solid var(--line);background:#101218}.top .shell{height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:720;letter-spacing:-.025em}.radar{width:31px;height:31px;display:grid;place-items:center;border:1px solid #436457;border-radius:8px;background:#182a23;color:var(--mint);font-size:23px;font-family:var(--mono)}.topright{display:flex;gap:14px;align-items:center;color:var(--muted);font:13px var(--mono)}.snapshot{display:inline-flex;align-items:center;gap:8px;color:var(--mint);background:#1a2a24;border:1px solid #32493f;border-radius:5px;padding:6px 9px;white-space:nowrap}.snapshot::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mint)}
+main{padding:37px 0 30px}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:27px}.eyebrow{font:700 13px var(--mono);letter-spacing:.11em;color:var(--mint);display:flex;align-items:center;gap:9px}.eyebrow::before{content:"";width:16px;height:1px;background:var(--mint)}h1{font-size:clamp(34px,4vw,57px);letter-spacing:-.065em;line-height:1.14;margin:11px 0 8px}h1 span{color:var(--mint);font-family:var(--mono);letter-spacing:-.085em;margin-right:.19em}.hero p{margin:0;color:var(--muted)}.date{display:grid;gap:5px;text-align:right;white-space:nowrap;color:var(--muted);font-size:13px}.date time{color:var(--ink);font-family:var(--mono);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;margin-bottom:16px;background:var(--panel)}.kpi{padding:15px 19px;min-width:0}.kpi+.kpi{border-left:1px solid var(--line)}.kpi-label{font-size:14px;color:var(--muted)}.kpi-value{font:650 clamp(19px,2.35vw,34px)/1.18 var(--mono);letter-spacing:-.065em;margin:7px 0 6px}.kpi:first-child .kpi-value{color:var(--mint)}.kpi-note{font-size:13px;color:var(--dim)}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;margin-bottom:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;min-width:0}.panel-title{padding:16px 19px 13px;display:flex;justify-content:space-between;align-items:center;gap:12px}h2{font-size:18px;letter-spacing:-.015em;margin:0}.sub{color:var(--muted);font-size:13px;margin:4px 0 0}.pill{font:12px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:5px 7px;white-space:nowrap}.chart-area{padding:3px 21px 15px 19px}.y-name{font:12px var(--mono);color:var(--muted);margin-bottom:10px}.chart-frame{position:relative;height:217px;margin:0 17px 31px 49px}.plot{position:absolute;inset:0;border-left:1px solid #353d4b;border-bottom:1px solid #353d4b;background:linear-gradient(140deg,rgba(174,245,205,.012),transparent 75%)}.ys,.xs{position:absolute;color:var(--dim);font:12px var(--mono);pointer-events:none}.ys{left:0;width:100%;border-top:1px dashed #2c333f}.ys span{position:absolute;right:calc(100% + 8px);top:-8px}.xs{top:0;height:100%;border-left:1px dashed #262d37}.xs span{position:absolute;top:calc(100% + 8px);left:0;transform:translateX(-50%)}.xs:first-child{border-left:0}.xlabel{color:var(--muted);font:12px var(--mono);text-align:right}.point{--point:var(--mint);position:absolute;transform:translate(-50%,-50%);border:0;background:transparent;width:34px;height:32px;padding:0;z-index:1;display:grid;place-items:center;touch-action:manipulation}.point .dot{width:11px;height:11px;border-radius:50%;background:var(--point);box-shadow:0 0 0 4px color-mix(in srgb,var(--point) 20%,transparent)}.point[data-active=true],.point:hover,.point:focus-visible{z-index:3}.point[data-active=true] .dot,.point:hover .dot{box-shadow:0 0 0 5px #14261e,0 0 0 6px var(--point),0 0 19px color-mix(in srgb,var(--point) 45%,transparent)}.point-label{position:absolute;left:calc(50% + 13px);top:50%;transform:translateY(-50%);font:700 12px var(--mono);color:var(--point);background:#141820;padding:2px 4px;border-radius:3px;white-space:nowrap}.point.flip .point-label{left:auto;right:calc(50% + 13px)}.point.lower .point-label{top:calc(50% + 11px);left:50%;transform:translateX(-50%);right:auto}
+.inspect{display:flex;flex-direction:column}.inspect .panel-title{border-bottom:1px solid var(--line);padding-bottom:14px}.inspect-body{padding:16px 19px 15px;display:flex;flex-direction:column;flex:1}.project-head{display:flex;gap:12px;align-items:center;margin-bottom:13px}.mark{width:34px;height:34px;display:grid;place-items:center;font:800 12px var(--mono);letter-spacing:-.04em;border-radius:8px;border:1px solid color-mix(in srgb,var(--token) 38%,transparent);background:color-mix(in srgb,var(--token) 13%,#12151b);color:var(--token);flex:none}.project-head .mark{width:46px;height:46px;font-size:14px}.project-head h3{font-size:20px;margin:0;line-height:1.2;letter-spacing:-.035em}.project-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.detail{display:grid;gap:0;margin:0 0 14px}.detail div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.detail dt{color:var(--muted);font-size:14px}.detail dd{margin:0;font:600 14px var(--mono);white-space:nowrap}.detail div:first-child dd{color:var(--mint)}.source-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.source-links a{text-decoration:none;border:1px solid #353e4d;border-radius:5px;padding:6px 8px;font-size:13px;color:#d0d7e2}.source-links a:hover{border-color:var(--mint);color:var(--mint)}
+.rank-head{flex-wrap:wrap}.sorts{display:flex;padding:3px;gap:2px;border:1px solid var(--line);border-radius:7px;background:#0d1015}.sorts button{background:transparent;border:1px solid transparent;border-radius:4px;color:var(--muted);font-size:14px;padding:5px 10px;white-space:nowrap}.sorts button[aria-pressed=true]{background:#26382f;border-color:#3d5b4c;color:var(--mint)}.sorts button:hover{color:var(--mint)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}thead{background:#101318;color:var(--muted)}th{font-size:13px;font-weight:550}th,td{padding:9px 14px;border-top:1px solid var(--line)}th:first-child,td:first-child{padding-left:19px;width:75px}th:last-child,td:last-child{padding-right:19px}td{font-size:14px}td.num{font-family:var(--mono);font-variant-numeric:tabular-nums}td.price{color:var(--mint)}td.meta{color:var(--muted)}tr[data-active=true]{background:#19251f}tbody tr:hover{background:#1b2427}tbody tr{cursor:pointer}.project-button{display:flex;align-items:center;gap:9px;background:none;border:0;padding:0;text-align:left}.project-button b{font-size:14px}.ticker{color:var(--muted);font:12px var(--mono);margin-left:6px}.foot{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding-top:17px;color:var(--muted);font-size:13px}.foot p{margin:0}details{max-width:700px}details summary{color:#d2d8e2}details p{margin-top:7px!important}.mobile-only{display:none}
+@media(max-width:980px){.shell{width:calc(100% - 48px)}.workspace{grid-template-columns:minmax(0,1fr) 275px}.kpi{padding:13px 14px}}
+@media(max-width:730px){.shell{width:calc(100% - 30px)}.top .shell{height:56px}.topright{gap:0}.top-date{display:none}main{padding-top:26px}.hero{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:19px}.date{text-align:left;display:flex;flex-wrap:wrap;column-gap:14px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(3){border-left:0}.kpi:nth-child(n+3){border-top:1px solid var(--line)}.workspace{grid-template-columns:1fr}.chart-frame{margin-right:14px;height:190px}.foot{flex-direction:column}.sorts button{padding-inline:8px}th,td{padding-inline:10px}.hide-small{display:none}.ticker{display:block;margin:3px 0 0}.project-button .mark{display:none}th:first-child,td:first-child{width:auto;padding-left:12px}.panel-title{padding-inline:13px}.chart-area{padding-inline:13px}.point-label{font-size:11px}.mobile-only{display:inline} }
+</style>
+</head>
+<body>
+<header class="top"><div class="shell">
+  <div class="brand"><span class="radar" aria-hidden="true">◎</span>Airdrop Radar</div>
+  <div class="topright"><span class="top-date">UTC+08:00</span><span class="snapshot">历史快照</span></div>
+</div></header>
+<main class="shell">
+  <section class="hero" aria-labelledby="title">
+    <div><div class="eyebrow">AIRDROP RESEARCH</div><h1 id="title"><span>2022</span> 空投看板</h1><p>用币价与 X 社区规模，对比当年空投项目。</p></div>
+    <div class="date"><div>币价 <time datetime="2026-11-24T21:08:52+08:00">2026.11.24</time></div><div>X 粉丝 <time datetime="2026-11-25T15:36:58+08:00">2026.11.25</time></div></div>
+  </section>
+  <section class="kpis" aria-label="数据摘要">
+    <div class="kpi"><div class="kpi-label">综合榜样本</div><div class="kpi-value" id="sample-count"></div><div class="kpi-note">币价与粉丝数等权</div></div>
+    <div class="kpi"><div class="kpi-label">币价门槛</div><div class="kpi-value">&gt; $0.01</div><div class="kpi-note">USD / 单枚代币</div></div>
+    <div class="kpi"><div class="kpi-label">样本最高币价</div><div class="kpi-value" id="max-price"></div><div class="kpi-note" id="price-leader"></div></div>
+    <div class="kpi"><div class="kpi-label">样本最多 X 粉丝</div><div class="kpi-value" id="max-fans"></div><div class="kpi-note" id="fan-leader"></div></div>
+  </section>
+  <div class="workspace">
+    <section class="panel">
+      <div class="panel-title"><div><h2>社区规模 × 币价</h2><p class="sub">点选代币查看详情</p></div><span class="pill">Y 轴 · 对数</span></div>
+      <div class="chart-area"><div class="y-name">币价 / USD</div><div class="chart-frame"><div class="plot" id="plot" role="group" aria-label="币价与 X 粉丝数散点图"></div></div><div class="xlabel">X 粉丝数</div></div>
+    </section>
+    <section class="panel inspect" aria-labelledby="detail-title">
+      <div class="panel-title"><h2 id="detail-title">项目详情</h2><span class="pill" id="project-rank"></span></div>
+      <div class="inspect-body" id="inspector"></div>
+    </section>
+  </div>
+  <section class="panel" aria-labelledby="rank-title">
+    <div class="panel-title rank-head"><div><h2 id="rank-title">项目排名</h2><p class="sub">综合名次取两项排名之和，分数越低越靠前</p></div>
+      <div class="sorts" role="group" aria-label="项目排序"><button data-sort="rank" aria-pressed="true">综合排名</button><button data-sort="price" aria-pressed="false">币价</button><button data-sort="fans" aria-pressed="false">X 粉丝</button></div>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th scope="col" id="rank-col" aria-sort="ascending">综合名次</th><th scope="col">项目</th><th scope="col" id="price-col">币价 / USD</th><th scope="col" id="fans-col">X 粉丝</th><th scope="col" class="hide-small">综合分</th><th scope="col" class="hide-small">空投日期</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+  <footer class="foot"><p>数据来自用户提供的 2022 年数据包 · 上海时间</p><details><summary>查看筛选与快照口径</summary><p>从附件 2022 年的 15 条已筛选项目中，保留快照币价严格大于 $0.01 的 13 项。币价和 X 粉丝数分别降序排名，名次相加后按升序选取前 5，同分时币价较高者优先。排序按钮仅调整这 5 项的展示顺序。</p><p>币价采集于 2026-11-24 21:08，X 粉丝采集于 2026-11-25 15:36。所有数值均为附件快照。空投日期保留原始精度。</p></details></footer>
+</main>
+<script>
+const projects = [
+  {
+    "name": "Aptos",
+    "ticker": "APT",
+    "price": 0.373395,
+    "fans": 639074,
+    "date": "2022-10-19",
+    "category": "Move L1",
+    "priceRank": 2,
+    "fanRank": 2,
+    "score": 4,
+    "priceUrl": "https://www.coingecko.com/en/coins/aptos",
+    "xUrl": "https://x.com/Aptos",
+    "handle": "@Aptos",
+    "rank": 1
+  },
+  {
+    "name": "Optimism",
+    "ticker": "OP",
+    "price": 0.069275,
+    "fans": 717950,
+    "date": "2022-05-31",
+    "category": "Optimistic rollup",
+    "priceRank": 6,
+    "fanRank": 1,
+    "score": 7,
+    "priceUrl": "https://www.coingecko.com/en/coins/optimism",
+    "xUrl": "https://x.com/Optimism",
+    "handle": "@Optimism",
+    "rank": 2
+  },
+  {
+    "name": "ApeCoin",
+    "ticker": "APE",
+    "price": 0.069634,
+    "fans": 444135,
+    "date": "2022-03-17",
+    "category": "NFT生态治理",
+    "priceRank": 5,
+    "fanRank": 3,
+    "score": 8,
+    "priceUrl": "https://www.coingecko.com/en/coins/apecoin",
+    "xUrl": "https://x.com/apecoin",
+    "handle": "@apecoin",
+    "rank": 3
+  },
+  {
+    "name": "Euler Finance",
+    "ticker": "EUL",
+    "price": 0.769083,
+    "fans": 69605,
+    "date": "2022-06-24",
+    "category": "借贷",
+    "priceRank": 1,
+    "fanRank": 10,
+    "score": 11,
+    "priceUrl": "https://www.coingecko.com/en/coins/euler",
+    "xUrl": "https://x.com/eulerfinance",
+    "handle": "@eulerfinance",
+    "rank": 4
+  },
+  {
+    "name": "Safe",
+    "ticker": "SAFE",
+    "price": 0.072965,
+    "fans": 131195,
+    "date": "2022-09-28",
+    "category": "多签智能账户治理",
+    "priceRank": 4,
+    "fanRank": 7,
+    "score": 11,
+    "priceUrl": "https://www.coingecko.com/en/coins/safe",
+    "xUrl": "https://x.com/safe",
+    "handle": "@safe",
+    "rank": 5
+  }
+];
+const eligibleCount = 13;
+const $ = id => document.getElementById(id);
+const money = value => '$' + value.toString();
+const integer = new Intl.NumberFormat('en-US');
+const tokenColors = { APT:'#aef5cd', OP:'#ff888e', APE:'#84aaff', EUL:'#d3b2fb', SAFE:'#f2cb85' };
+const byPrice = (a,b) => b.price-a.price;
+const byFans = (a,b) => b.fans-a.fans;
+let selected = projects[0].ticker;
+let sort = 'rank';
+$('sample-count').textContent = projects.length + ' / ' + eligibleCount;
+const priceLeader = projects.toSorted(byPrice)[0];
+const fanLeader = projects.toSorted(byFans)[0];
+$('max-price').textContent = money(priceLeader.price);
+$('max-fans').textContent = integer.format(fanLeader.fans);
+$('price-leader').textContent = priceLeader.name + ' · ' + priceLeader.ticker;
+$('fan-leader').textContent = fanLeader.name + ' · ' + fanLeader.ticker;
+const minPrice = .04;
+const maxPrice = 1;
+const maxFans = 800000;
+const y = value => (Math.log10(maxPrice)-Math.log10(value))/(Math.log10(maxPrice)-Math.log10(minPrice))*100;
+const gridX = [0,200000,400000,600000,800000].map(value => `<div class="xs" style="left:${value/maxFans*100}%"><span>${value ? value/1000+'k' : value}</span></div>`);
+const gridY = [1,.5,.2,.1,.05].map(value => `<div class="ys" style="top:${y(value)}%"><span>$${value.toFixed(2)}</span></div>`);
+$('plot').innerHTML = [...gridX,...gridY].join('') + projects.map(p => `
+  <button type="button" class="point ${p.fans > 550000 ? 'flip' : ''} ${p.ticker === 'APE' ? 'lower' : ''}" data-project="${p.ticker}"
+    style="left:${p.fans/maxFans*100}%;top:${y(p.price)}%;--point:${tokenColors[p.ticker]}"
+    aria-label="${p.name}，币价 ${money(p.price)}，X 粉丝 ${integer.format(p.fans)}" title="${p.ticker} · ${money(p.price)} · ${integer.format(p.fans)} 粉丝"><span class="dot"></span><span class="point-label">${p.ticker}</span></button>`).join('');
+
+function mark(p) {
+  return `<span class="mark" aria-hidden="true" style="--token:${tokenColors[p.ticker]}">${p.ticker}</span>`;
+}
+function renderRows() {
+  const comparators = { rank: (a,b) => a.rank-b.rank, price: byPrice, fans: byFans };
+  $('rows').innerHTML = projects.toSorted(comparators[sort]).map(p => `<tr data-project="${p.ticker}">
+    <td class="num meta">${String(p.rank).padStart(2,'0')}</td>
+    <td><button type="button" class="project-button">${mark(p)}<span><b>${p.name}</b> <span class="ticker">${p.ticker}</span></span></button></td>
+    <td class="num price">${money(p.price)}</td><td class="num">${integer.format(p.fans)}</td><td class="num meta hide-small">${p.score}</td><td class="num meta hide-small">${p.date}</td></tr>`).join('');
+  for (const key of ['rank','price','fans']) {
+    $(key+'-col').removeAttribute('aria-sort');
+  }
+  $(sort+'-col').setAttribute('aria-sort',sort === 'rank' ? 'ascending' : 'descending');
+}
+function updateSelection() {
+  const p = projects.find(project => project.ticker === selected);
+  $('project-rank').textContent = '综合 #' + p.rank;
+  $('inspector').innerHTML = `<div class="project-head">${mark(p)}<div><h3>${p.name}</h3><p>${p.ticker} · ${p.category}</p></div></div>
+    <dl class="detail"><div><dt>币价 / USD</dt><dd>${money(p.price)}</dd></div><div><dt>X 粉丝</dt><dd>${integer.format(p.fans)}</dd></div>
+    <div><dt>空投日期</dt><dd>${p.date}</dd></div><div><dt>币价名次 + 粉丝名次</dt><dd>${p.priceRank} + ${p.fanRank} = ${p.score}</dd></div></dl>
+    <div class="source-links"><a href="${p.xUrl}" target="_blank" rel="noopener">${p.handle}</a><a href="${p.priceUrl}" target="_blank" rel="noopener">CoinGecko</a></div>`;
+  for (const element of document.querySelectorAll('[data-project]')) {
+    const active = element.dataset.project === selected;
+    element.dataset.active = active;
+    (element.matches('button') ? element : element.querySelector('button')).setAttribute('aria-pressed',active);
+  }
+}
+document.querySelector('.sorts').addEventListener('click', event => {
+  const button = event.target.closest('[data-sort]');
+  if (!button) return;
+  sort = button.dataset.sort;
+  for (const option of document.querySelectorAll('[data-sort]')) option.setAttribute('aria-pressed', option === button);
+  renderRows();
+  updateSelection();
+});
+for (const id of ['plot','rows']) {
+  $(id).addEventListener('click',event => {
+    const item = event.target.closest('[data-project]');
+    if (!item) return;
+    selected = item.dataset.project;
+    updateSelection();
+    if (id === 'rows' && matchMedia('(max-width: 730px)').matches) {
+      $('detail-title').scrollIntoView({ block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    }
+  });
+}
+renderRows();
+updateSelection();
+</script>
+</body>
+</html>
