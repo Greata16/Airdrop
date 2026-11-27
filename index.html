@@ -63,13 +63,13 @@ main{padding:37px 0 30px}.hero{display:flex;justify-content:space-between;align-
 .shell{
   --section-space:clamp(28px,3.3vw,48px);
   --panel-inset:clamp(20px,2.2vw,30px);
-  width:min(1160px,calc(100% - 2 * clamp(24px,6vw,112px)));
+  width:min(1320px,calc(100% - 2 * clamp(18px,calc(6vw - 20px),80px)));
 }
-main.shell{padding-block:clamp(40px,5vw,76px) 52px}
-.hero{gap:28px;margin-bottom:var(--section-space)}
+main.shell{padding-block:clamp(26px,2.85vw,48px) 52px}
+.hero{gap:28px;margin-bottom:clamp(24px,2.45vw,36px)}
 .hero h1{margin-block:13px 14px}
 .date{gap:9px}
-.year-bar{gap:10px;margin-bottom:26px}
+.year-bar{gap:10px;margin-bottom:22px}
 .year-bar button{min-height:39px;padding-inline:12px}
 .kpis,.workspace{margin-bottom:var(--section-space)}
 .kpi{padding:21px var(--panel-inset)}
@@ -97,9 +97,9 @@ th:last-child,td:last-child{padding-right:var(--panel-inset)}
 }
 @media(max-width:730px){
   .shell{--panel-inset:16px;width:calc(100% - 36px)}
-  main.shell{padding-block:34px 32px}
+  main.shell{padding-block:26px 32px}
   .hero{gap:18px}
-  .year-bar{gap:8px;margin-bottom:22px}
+  .year-bar{gap:8px;margin-bottom:18px}
   .year-bar button{padding-inline:9px;min-height:36px}
   .featured-head{margin-bottom:16px}
   .kpi{padding-block:16px}
